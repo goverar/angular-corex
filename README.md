@@ -1,71 +1,134 @@
-# Corex
+# COREX
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.12.
+Arquitectura base de Surteck para aplicaciones Angular modulares y escalables. Se usa como punto de partida para proyectos SPA nuevos: trae resuelto lo transversal (auth, HTTP, errores, i18n, layout, tema) para que cada proyecto parta directo en sus features.
 
-## Development server
+- Angular 19 (standalone components, signals, control flow `@if` / `@for`)
+- Tailwind CSS v4 + SCSS, modo oscuro por clase
+- @ngx-translate (español / inglés)
+- ESLint + Prettier, Jasmine + Karma
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Primeros pasos
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200 (usa environment.development.ts)
+npm run build      # build de producción en dist/corex
+npm run lint
+npm test           # Karma en modo watch
+npm run test:ci    # una sola corrida en Chrome headless
+npm run format     # Prettier sobre src/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+En desarrollo `mockAuth` está activo: el login acepta cualquier correo válido y una contraseña de 6+ caracteres, sin backend.
+
+## Estructura
+
+```
+src/
+├── environments/            Configuración por entorno (apiUrl, idiomas, mockAuth...)
+├── tailwind.css             Tailwind + tokens de tema (@theme)
+├── styles.scss              Estilos globales SCSS
+├── styles/_variables.scss   Variables SCSS (breakpoints, medidas)
+├── testing/                 Helpers para tests (provideTesting)
+└── app/
+    ├── app.config.ts        Providers globales: router, HTTP + interceptores, i18n, ErrorHandler
+    ├── app.routes.ts        Rutas raíz con layouts y lazy loading
+    ├── core/                Singletons de la app. No depende de features.
+    │   ├── auth/            AuthService (signals), modelos, authGuard / guestGuard / roleGuard
+    │   ├── config/          Token APP_CONFIG (inyecta el environment)
+    │   ├── error/           GlobalErrorHandler
+    │   ├── http/            ApiService, interceptores (auth, loading, error), HttpContext tokens
+    │   ├── i18n/            provideI18n, LanguageService
+    │   ├── layout/          MainLayout, BlankLayout, header, sidebar, navigation.ts
+    │   └── services/        Logger, Storage, Notification (toasts), Loading, Theme
+    ├── shared/              Piezas reutilizables sin estado de negocio. Se importa desde '@shared'.
+    │   ├── ui/              button, card, spinner, page-header, toast-container
+    │   └── models/          Tipos comunes (Paginated<T> compatible con DRF)
+    └── features/            Una carpeta por funcionalidad, siempre lazy
+        ├── home/
+        ├── dashboard/       Ejemplo de ruta protegida
+        ├── auth/login/
+        └── not-found/
+public/i18n/                 es.json, en.json
+```
+
+Reglas de dependencia: `features` puede usar `core` y `shared`; `shared` puede usar `core`; `core` no importa features. Una feature no importa otra feature.
+
+### Alias de imports
+
+| Alias          | Ruta                       |
+| -------------- | -------------------------- |
+| `@core/*`      | `src/app/core/*`           |
+| `@shared`      | `src/app/shared/index.ts`  |
+| `@shared/*`    | `src/app/shared/*`         |
+| `@features/*`  | `src/app/features/*`       |
+| `@env/*`       | `src/environments/*`       |
+
+## Cómo se usa
+
+### Agregar una feature
+
+1. Crear `src/app/features/<nombre>/<nombre>.component.ts` (standalone, `OnPush`).
+2. Registrar la ruta dentro del `MainLayoutComponent` en `app.routes.ts`:
+   ```ts
+   {
+     path: 'clientes',
+     canMatch: [authGuard],
+     loadComponent: () => import('@features/clientes/clientes.component').then(m => m.ClientesComponent)
+   }
+   ```
+   Si la feature tiene varias pantallas, crear `clientes.routes.ts` y usar `loadChildren`.
+3. Agregar el ítem al menú en `core/layout/navigation.ts` y sus textos en `public/i18n/*.json`.
+
+### Llamar al backend
+
+Configura `apiUrl` en `src/environments/`. Los servicios de cada feature usan `ApiService` con rutas relativas:
+
+```ts
+@Injectable({ providedIn: 'root' })
+export class ClientesService {
+  private readonly api = inject(ApiService);
+  list(page = 1) {
+    return this.api.get<Paginated<Cliente>>('clientes/', { page });
+  }
+}
+```
+
+Los interceptores se encargan del resto:
+
+- **auth**: agrega `Authorization: Bearer <token>` solo a peticiones hacia `apiUrl`.
+- **loading**: activa la barra de carga global. Se omite con `SKIP_LOADING`.
+- **error**: muestra un toast traducido según el código HTTP y, ante un 401, cierra sesión y redirige a login con `returnUrl`. Se omite con `SKIP_ERROR_TOAST`.
+
+Para una petición silenciosa (ej. polling): `http.get(url, { context: silent() })`.
+
+### Autenticación
+
+`AuthService` espera que `POST {apiUrl}/auth/login` responda `{ access, user }` y que `GET {apiUrl}/auth/me` devuelva el usuario. Ajusta `core/auth/auth.models.ts` al contrato real del backend (Django / FastAPI). El estado se expone como signals: `user()`, `token()`, `isAuthenticated()`, y `hasRole(...)`.
+
+Guards disponibles: `authGuard`, `guestGuard`, `roleGuard('admin', ...)`.
+
+### Notificaciones
+
+```ts
+inject(NotificationService).success('clientes.saved'); // texto o clave i18n
+```
+
+### Tema y colores
+
+Los colores del proyecto se definen como tokens en `src/tailwind.css` (`--color-primary-*`, `--color-surface-*`, estados). Al cambiarlos, cambian todas las utilidades (`bg-primary-600`, `text-surface-700`...) y las variables CSS. El modo oscuro se activa con la clase `dark` en `<html>` (lo maneja `ThemeService`).
+
+## Server-Side Rendering (SSR) / Static Site Generation (SSG)
+
+Por defecto, **SSR y SSG no están habilitados**, lo que mantiene el proyecto más ligero para aplicaciones SPA. Si un proyecto necesita SEO o prerenderizado:
 
 ```bash
-ng generate --help
+ng add @angular/ssr
 ```
 
-## Building
+Al activarlo, revisar los accesos a `localStorage` y `window`: `StorageService` y `ThemeService` ya los encapsulan.
 
-To build the project run:
+## Notas
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-
-## 🔄 Server-Side Rendering (SSR) / Static Site Generation (SSG)
-
-COREX está diseñado como una arquitectura base para aplicaciones Angular modulares y escalables. Por defecto, **SSR y SSG no están habilitados**, lo que mantiene el proyecto más ligero y ágil para aplicaciones SPA (Single Page Application).
-
-### ➕ ¿Necesitas SEO o prerenderizado?
-
-Puedes agregar soporte para SSR/SSG en cualquier momento ejecutando:
-
-```bash
-ng add @nguniversal/express-engine
-```
+- Angular 19 terminó su soporte LTS en mayo de 2026. Para proyectos nuevos de largo plazo conviene planificar la actualización (`ng update`).
+- En producción el CSS crítico no se inyecta en línea (`inlineCritical: false`) porque Tailwind v4 genera CSS anidado que ese optimizador no procesa.

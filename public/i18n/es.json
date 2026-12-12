@@ -1,0 +1,116 @@
+{
+  "common": {
+    "close": "Cerrar"
+  },
+  "nav": {
+    "home": "Inicio",
+    "dashboard": "Dashboard"
+  },
+  "layout": {
+    "toggleMenu": "Abrir o cerrar menú",
+    "toggleTheme": "Cambiar tema",
+    "language": "Idioma",
+    "mainNav": "Navegación principal"
+  },
+  "auth": {
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "loginTitle": "Inicia sesión",
+    "email": "Correo electrónico",
+    "password": "Contraseña"
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "email": "Ingresa un correo válido",
+    "minLength": "Debe tener al menos {{min}} caracteres"
+  },
+  "errors": {
+    "network": "No hay conexión con el servidor",
+    "validation": "Revisa los datos ingresados",
+    "unauthorized": "Tu sesión expiró. Inicia sesión nuevamente",
+    "forbidden": "No tienes permisos para esta acción",
+    "notFound": "El recurso solicitado no existe",
+    "server": "Error del servidor. Intenta más tarde",
+    "unknown": "Ocurrió un error inesperado",
+    "unexpected": "Ocurrió un error inesperado en la aplicación"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "La página que buscas no existe o fue movida.",
+    "back": "Volver al inicio"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hola, {{name}}",
+    "stats": {
+      "users": "Usuarios",
+      "orders": "Pedidos",
+      "revenue": "Ingresos"
+    }
+  },
+  "home": {
+    "tagline": "COREX es una arquitectura Angular moderna, modular y escalable, diseñada para acelerar el desarrollo de aplicaciones empresariales.",
+    "docs": "Explora la documentación",
+    "tutorials": "Aprende con tutoriales",
+    "resourcesTitle": "Recursos oficiales de Angular",
+    "resources": {
+      "cli": {
+        "title": "Angular CLI",
+        "description": "Herramientas para generar, construir y mantener proyectos Angular."
+      },
+      "languageService": {
+        "title": "Angular Language Service",
+        "description": "Autocompletado, validaciones y navegación inteligente en el editor."
+      },
+      "devtools": {
+        "title": "Angular DevTools",
+        "description": "Inspecciona componentes, inyección de dependencias y rendimiento."
+      }
+    },
+    "stackTitle": "Tecnologías y configuraciones incluidas",
+    "stackArea": "Área",
+    "stackTool": "Herramienta / Configuración",
+    "stack": {
+      "styles": {
+        "area": "Estilos",
+        "tool": "Tailwind CSS v4 con tokens de tema + SCSS, modo oscuro"
+      },
+      "routing": {
+        "area": "Routing",
+        "tool": "Angular Router con lazy loading, layouts y guards"
+      },
+      "i18n": {
+        "area": "Internacionalización",
+        "tool": "@ngx-translate (español / inglés)"
+      },
+      "http": {
+        "area": "HTTP",
+        "tool": "ApiService + interceptores de token, carga y errores"
+      },
+      "auth": {
+        "area": "Autenticación",
+        "tool": "AuthService con signals, authGuard, guestGuard, roleGuard"
+      },
+      "state": {
+        "area": "Estado",
+        "tool": "Signals de Angular en servicios"
+      },
+      "testing": {
+        "area": "Testing",
+        "tool": "Jasmine + Karma"
+      },
+      "linting": {
+        "area": "Linting",
+        "tool": "ESLint + Prettier"
+      }
+    },
+    "ssr": {
+      "title": "Server-Side Rendering (SSR) / Static Site Generation (SSG)",
+      "body": "COREX está diseñado como una arquitectura base para aplicaciones Angular modulares y escalables. Por defecto, SSR y SSG no están habilitados, lo que mantiene el proyecto más ligero y ágil para aplicaciones SPA (Single Page Application).",
+      "needSeo": "¿Necesitas SEO o prerenderizado?",
+      "howTo": "Puedes agregar soporte para SSR / SSG en cualquier momento ejecutando:",
+      "note": "Esta decisión permite que COREX se adapte tanto a proyectos SPA simples como a aplicaciones con requerimientos avanzados de SEO."
+    },
+    "footer": "Arquitectura Angular"
+  }
+}

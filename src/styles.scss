@@ -1,11 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
-@use './styles/variables' as *;
+/*
+ * Estilos globales SCSS.
+ * Tailwind vive en src/tailwind.css (se carga antes que este archivo, ver angular.json).
+ */
+@use './styles/variables' as vars;
 
-/* === Tailwind CSS === */
-@import "tailwindcss";
+html,
+body {
+  height: 100%;
+}
 
-/* === Estilos globales SCSS === */
-/* Aquí puedes definir estilos que afecten a toda tu app Angular */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-surface-900);
+  background-color: var(--color-surface-50);
+  -webkit-font-smoothing: antialiased;
+}
 
-
-
+:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}

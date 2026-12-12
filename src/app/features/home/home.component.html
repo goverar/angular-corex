@@ -1,1 +1,121 @@
-<p>home works!</p>
+<!-- HERO -->
+<section class="bg-gradient-to-br from-surface-900 to-surface-800 text-white">
+  <div class="mx-auto max-w-7xl px-6 py-20">
+    <div class="flex flex-col items-center gap-6 text-center">
+      <div class="flex items-center gap-3">
+        <img src="favicon.ico" alt="Angular" class="h-12 w-12" />
+        <span class="text-4xl font-bold tracking-tight">COREX</span>
+      </div>
+
+      <p class="max-w-2xl text-lg text-surface-200">{{ 'home.tagline' | translate }}</p>
+
+      <div class="mt-4 flex flex-wrap justify-center gap-4">
+        <a
+          href="https://angular.dev/"
+          target="_blank"
+          rel="noopener"
+          class="rounded-xl bg-primary-600 px-5 py-3 font-semibold transition hover:bg-primary-700"
+        >
+          {{ 'home.docs' | translate }}
+        </a>
+        <a
+          href="https://angular.dev/tutorials"
+          target="_blank"
+          rel="noopener"
+          class="rounded-xl bg-surface-700 px-5 py-3 font-semibold transition hover:opacity-90"
+        >
+          {{ 'home.tutorials' | translate }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS ANGULAR -->
+<section class="bg-surface-100 dark:bg-surface-800">
+  <div class="mx-auto max-w-7xl px-6 py-16">
+    <h2 class="mb-10 text-center text-3xl font-bold">{{ 'home.resourcesTitle' | translate }}</h2>
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      @for (r of resources; track r.key) {
+        <a
+          [href]="r.url"
+          target="_blank"
+          rel="noopener"
+          class="group rounded-2xl bg-surface-0 p-6 shadow transition hover:shadow-lg dark:bg-surface-900"
+        >
+          <h3 class="text-xl font-semibold group-hover:text-primary-600">
+            {{ 'home.resources.' + r.key + '.title' | translate }}
+          </h3>
+          <p class="mt-2 text-surface-700 dark:text-surface-200">
+            {{ 'home.resources.' + r.key + '.description' | translate }}
+          </p>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGÍAS -->
+<section class="bg-surface-0 dark:bg-surface-900">
+  <div class="mx-auto max-w-7xl px-6 py-20">
+    <h2 class="mb-12 text-center text-3xl font-bold">{{ 'home.stackTitle' | translate }}</h2>
+    <div class="overflow-x-auto">
+      <table
+        class="min-w-full overflow-hidden rounded-xl border border-surface-200 dark:border-surface-700"
+      >
+        <thead class="bg-surface-100 dark:bg-surface-800">
+          <tr>
+            <th scope="col" class="px-6 py-4 text-left font-semibold">
+              {{ 'home.stackArea' | translate }}
+            </th>
+            <th scope="col" class="px-6 py-4 text-left font-semibold">
+              {{ 'home.stackTool' | translate }}
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-surface-200 dark:divide-surface-700">
+          @for (item of stack; track item) {
+            <tr>
+              <td class="px-6 py-4 font-medium">
+                {{ 'home.stack.' + item + '.area' | translate }}
+              </td>
+              <td class="px-6 py-4 text-surface-700 dark:text-surface-200">
+                {{ 'home.stack.' + item + '.tool' | translate }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SSR / SSG -->
+<section
+  class="border-t border-surface-200 bg-surface-50 dark:border-surface-700 dark:bg-surface-800"
+>
+  <div class="mx-auto max-w-5xl px-6 py-16">
+    <div class="rounded-2xl bg-surface-0 p-8 shadow-sm dark:bg-surface-900">
+      <h2 class="mb-4 text-2xl font-bold">🔄 {{ 'home.ssr.title' | translate }}</h2>
+      <p class="mb-6 leading-relaxed text-surface-700 dark:text-surface-200">
+        {{ 'home.ssr.body' | translate }}
+      </p>
+      <div class="mb-6 rounded-xl bg-surface-900 p-6 text-surface-100">
+        <p class="mb-3 font-semibold">➕ {{ 'home.ssr.needSeo' | translate }}</p>
+        <p class="mb-4 text-surface-200">{{ 'home.ssr.howTo' | translate }}</p>
+        <pre class="overflow-x-auto rounded-lg bg-black p-4 text-sm text-green-400">
+ng add &#64;angular/ssr</pre
+        >
+      </div>
+      <p class="text-sm text-surface-700 dark:text-surface-200">
+        {{ 'home.ssr.note' | translate }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-surface-900 text-surface-200">
+  <div class="mx-auto max-w-7xl px-6 py-10 text-center">
+    <p class="text-sm">COREX · {{ 'home.footer' | translate }}</p>
+  </div>
+</footer>

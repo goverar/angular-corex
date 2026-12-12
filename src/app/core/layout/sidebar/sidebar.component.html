@@ -1,0 +1,21 @@
+<nav
+  class="fixed inset-y-0 left-0 z-20 w-64 -translate-x-full border-r border-surface-200 bg-surface-0 pt-16 transition-transform lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:translate-x-0 lg:overflow-y-auto lg:pt-0 dark:border-surface-700 dark:bg-surface-900"
+  [class.translate-x-0]="open()"
+  [attr.aria-label]="'layout.mainNav' | translate"
+>
+  <ul class="flex flex-col gap-1 p-3">
+    @for (item of items(); track item.route) {
+      <li>
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="bg-primary-50 text-primary-700 dark:bg-surface-800 dark:text-primary-100"
+          [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+          class="block rounded-lg px-3 py-2 text-sm font-medium text-surface-700 hover:bg-surface-100 dark:text-surface-200 dark:hover:bg-surface-800"
+          (click)="navigate.emit()"
+        >
+          {{ item.labelKey | translate }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

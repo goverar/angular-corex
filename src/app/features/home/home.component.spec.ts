@@ -1,22 +1,26 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideTesting } from '../../../testing/test-providers';
 import { HomeComponent } from './home.component';
 
 describe('HomeComponent', () => {
-  let component: HomeComponent;
   let fixture: ComponentFixture<HomeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HomeComponent]
+      imports: [HomeComponent],
+      providers: provideTesting()
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomeComponent);
-    component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('se crea', () => {
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('muestra el comando vigente para agregar SSR', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('pre')?.textContent).toContain('ng add @angular/ssr');
   });
 });
