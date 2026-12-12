@@ -2,12 +2,15 @@
 
 Arquitectura base de Surteck para aplicaciones Angular modulares y escalables. Se usa como punto de partida para proyectos SPA nuevos: trae resuelto lo transversal (auth, HTTP, errores, i18n, layout, tema) para que cada proyecto parta directo en sus features.
 
-- Angular 19 (standalone components, signals, control flow `@if` / `@for`)
+- Angular 20 (standalone components, signals, control flow `@if` / `@for`)
+- TypeScript 5.9 · Node.js 22 LTS (Angular 20 requiere `^20.19`, `^22.12` o `^24`)
 - Tailwind CSS v4 + SCSS, modo oscuro por clase
 - @ngx-translate (español / inglés)
 - ESLint + Prettier, Jasmine + Karma
 
 ## Primeros pasos
+
+Usar Node 22 (`nvm use 22`). En macOS 12 (Monterey) Node 26+ no arranca, porque requiere macOS 13.5 o superior.
 
 ```bash
 npm install
@@ -123,12 +126,12 @@ Los colores del proyecto se definen como tokens en `src/tailwind.css` (`--color-
 Por defecto, **SSR y SSG no están habilitados**, lo que mantiene el proyecto más ligero para aplicaciones SPA. Si un proyecto necesita SEO o prerenderizado:
 
 ```bash
-ng add @angular/ssr
+npx ng add @angular/ssr
 ```
 
 Al activarlo, revisar los accesos a `localStorage` y `window`: `StorageService` y `ThemeService` ya los encapsulan.
 
 ## Notas
 
-- Angular 19 terminó su soporte LTS en mayo de 2026. Para proyectos nuevos de largo plazo conviene planificar la actualización (`ng update`).
+- Angular 20 terminó su soporte LTS en noviembre de 2026. Para proyectos nuevos de largo plazo conviene planificar la actualización a Angular 21 (`npx ng update @angular/core@21 @angular/cli@21`).
 - En producción el CSS crítico no se inyecta en línea (`inlineCritical: false`) porque Tailwind v4 genera CSS anidado que ese optimizador no procesa.
