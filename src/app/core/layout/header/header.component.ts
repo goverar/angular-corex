@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '@core/auth/auth.service';
@@ -20,6 +20,8 @@ export class HeaderComponent {
   protected readonly appName = inject(APP_CONFIG).appName;
   private readonly router = inject(Router);
 
+  /** Muestra el botón ☰ que abre el sidebar (solo con sesión iniciada). */
+  readonly showMenuToggle = input(false);
   readonly menuToggle = output<void>();
 
   protected changeLanguage(event: Event): void {
